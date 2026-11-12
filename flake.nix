@@ -2,7 +2,6 @@
   description = ''Dendritic Nix config by CasualFishFace'';
   inputs = {
     nixpkgs.url = "nixpkgs";
-
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
