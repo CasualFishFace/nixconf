@@ -5,7 +5,6 @@
       gaming
       graphicalSystem
       librewolf
-      ly
       niri
       noctalia
     ]);
