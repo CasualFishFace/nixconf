@@ -12,6 +12,9 @@
   };
 
   flake.nixosModules.librewolf = moduleWithSystem ({ self', ... }: {
-    environment.systemPackages = [ self'.packages.librewolf ];
+    programs.librewolf = {
+      enable = true;
+      package = self'.packages.librewolf;
+    };
   });
 }

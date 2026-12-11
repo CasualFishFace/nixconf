@@ -6,7 +6,7 @@
       options = {
         programs.noctalia.extraConfig = lib.mkOption {
           default = ./config.toml;
-          type = with lib.types; nullOr path;
+          type = with lib.types; nullOr (oneOf [ path str ]);
         };
       };
       config = {
