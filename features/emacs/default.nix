@@ -6,7 +6,7 @@
   };
 
   flake.nixosModules.emacs = moduleWithSystem ({self', ...}:
-    {config, lib}:
+    {config, lib, ...}:
     {
     options.programs.emacs = {
       enable = lib.mkEnableOption ''
