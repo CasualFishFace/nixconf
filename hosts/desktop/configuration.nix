@@ -2,6 +2,7 @@
   flake.nixosConfigurations.desktop =
     mylib.mkHost "desktop" (with self.nixosModules; [
       ./_hardware-configuration.nix
+      emacs
       gaming
       graphicalSystem
       librewolf
