@@ -11,10 +11,26 @@
     };
   };
 
-  flake.nixosModules.librewolf = moduleWithSystem ({ self', ... }: {
-    programs.librewolf = {
-      enable = true;
-      package = self'.packages.librewolf;
-    };
-  });
+  flake.nixosModules.librewolf = moduleWithSystem ({self', ...}:
+    {config, lib, ...}:
+    {
+      options.programs.librewolf = {
+        enable = lib.mkEnableOption ''
+          Enables Librewolf.
+        '';
+
+        package = lib.mkOption {
+          default = self'.packages.librewolf;
+          type = lib.types.package;
+        };
+      };
+    
+      config = {
+        programs.librewolf.enable = lib.mkDefault true;
+        environment.systemPackages = lib.mkIf (config.programs.librewolf.enable) [
+          config.programs.librewolf.package
+        ];
+      };
+    }
+  );
 }
