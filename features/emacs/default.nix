@@ -3,6 +3,8 @@
     imports = [ wlib.wrapperModules.emacs ];
     configFile = /* elisp */ ''
     '';
+    emacsPackages = epkgs: [];
+    userDirectory = "~/.config/emacs";
   };
 
   flake.nixosModules.emacs = moduleWithSystem ({self', ...}:
