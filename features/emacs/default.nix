@@ -8,7 +8,7 @@
   };
 
   flake.nixosModules.emacs = moduleWithSystem ({self', ...}:
-    {config, lib, ...}:
+    {config, pkgs, lib, ...}:
     {
     options.programs.emacs = {
       enable = lib.mkEnableOption ''
@@ -24,7 +24,7 @@
     config = {
       programs.emacs.enable = lib.mkDefault true;
       environment.systemPackages = lib.mkIf (config.programs.emacs.enable) [
-        config.programs.emacs.package
+        pkgs.emacs
       ];
     };
   });
