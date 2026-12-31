@@ -3,7 +3,7 @@
     imports = [ wlib.wrapperModules.emacs ];
     configFile = /* elisp */ ''
     '';
-    emacsPackages = epkgs: [];
+    emacsPackages = epkgs: with epkgs.melpaPackages; [ evil ];
     userDirectory = "~/.config/emacs";
   };
 
